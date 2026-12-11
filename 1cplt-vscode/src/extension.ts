@@ -25,7 +25,7 @@ export function activate(context: vscode.ExtensionContext) {
 		vfs,
 		context.asAbsolutePath('./dist/jars'),
 		true,
-		"1cplt",
+		"parametric-rascalmpl",
 		"1CPLT: Client/Server",
 		language);
 

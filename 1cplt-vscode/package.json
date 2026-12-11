@@ -10,13 +10,13 @@
     "Programming Languages"
   ],
   "activationEvents": [
-    "onLanguage:1cplt"
+    "onLanguage:parametric-rascalmpl"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "languages": [
       {
-        "id": "1cplt",
+        "id": "parametric-rascalmpl",
         "aliases": [
           "1CPLT"
         ],
