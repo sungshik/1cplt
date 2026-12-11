@@ -49,7 +49,7 @@ const extensionConfig = {
             __dirname,
             "node_modules/@usethesource/rascal-vscode-dsl-lsp-server/assets/jars/"
           ),
-          to: path.resolve(__dirname, "dist/rascal-lsp/"),
+          to: path.resolve(__dirname, "dist/jars/"),
         },
       ],
     }),
