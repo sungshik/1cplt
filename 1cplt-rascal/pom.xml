@@ -57,6 +57,10 @@
         <directory>src/main/rascal</directory>
         <filtering>false</filtering>
       </resource>
+      <resource>
+        <directory>src/main/js</directory>
+        <filtering>false</filtering>
+      </resource>
     </resources>
     <plugins>
       <plugin>
