@@ -35,3 +35,8 @@ programming** (1CP) in practice. It is implemented in
     62-90. 2025.<br/>
     ⭐ EAPLS Best Paper Award<br/>
     ⭐ ETAPS Distinguished Paper Award
+
+  - [**The 1CPLT Project: Scaling Up Choreographic
+    Programming**](https://doi.org/10.1007/978-3-032-40124-3_9)<br/>
+    Proceedings of ISoLA'26 (13th International Symposium on Leveraging
+    Applications of Formal Methods), LNCS 17145, 180-204. 2026.
