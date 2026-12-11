@@ -189,7 +189,7 @@ void executionService(directive("#execute", [], start[Prog] input)) {
     loc directory = input.src.parent + "<name>";
 
     int pid = execAsync("node", args = ["main.mjs"], workingDir = directory, callback = void() {
-        loc document = directory + "execution.md";
+        loc document = directory + "EXECUTION.md";
         println("Ended executing <name> (#<pid>)");
         edit(document);
         println("Opened <document>");
