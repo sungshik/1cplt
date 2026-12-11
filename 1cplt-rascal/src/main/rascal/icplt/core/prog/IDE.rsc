@@ -5,6 +5,7 @@ import Map;
 import Message;
 import ParseTree;
 import Set;
+import String;
 import icplt::core::\chor::IDE;
 import icplt::core::\chor::\semantics::Dynamic;
 import icplt::core::\chor::\semantics::Static;
@@ -170,7 +171,16 @@ void executionService(directive("#compile", [], start[Prog] input)) {
     str name = input.src.file[..-4];
     loc directory = input.src.parent + "<name>";
 
-    for (f <- files(|project://1cplt-rascal/src/main/js/icplt|)) {
+    loc icplt = |project://1cplt-rascal/src/main/js/|;
+    try {
+        icplt.ls;
+    } catch _: {
+        icplt = (resolvedCurrentRascalJar().parent + "1cplt.jar!")[scheme = "jar+file"];
+    }
+
+    println("Reading 1CPLT Runtime at <icplt>...");
+
+    for (f <- files(icplt + "icplt"), endsWith(f.path, ".mjs")) {
         copy(f, directory + f.file);
     }
 
