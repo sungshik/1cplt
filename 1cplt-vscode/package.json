@@ -2,7 +2,8 @@
   "name": "1cplt-vscode",
   "displayName": "1CPLT Extension",
   "description": "",
-  "version": "1.0.0",
+  "publisher": "1CPLT Project",
+  "version": "2.0.0",
   "engines": {
     "vscode": "^1.67.0"
   },
