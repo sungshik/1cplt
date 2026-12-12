@@ -2,7 +2,8 @@
   "name": "1cplt-vscode",
   "displayName": "1CPLT Extension",
   "description": "",
-  "version": "1.0.0",
+  "publisher": "1CPLT Project",
+  "version": "2.0.1-SNAPSHOT",
   "engines": {
     "vscode": "^1.67.0"
   },
@@ -10,13 +11,13 @@
     "Programming Languages"
   ],
   "activationEvents": [
-    "onLanguage:1cplt"
+    "onLanguage:parametric-rascalmpl"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "languages": [
       {
-        "id": "1cplt",
+        "id": "parametric-rascalmpl",
         "aliases": [
           "1CPLT"
         ],
@@ -44,6 +45,6 @@
     "webpack-cli": "^4.10.0"
   },
   "dependencies": {
-    "@usethesource/rascal-vscode-dsl-lsp-server": "0.12.0"
+    "@usethesource/rascal-vscode-dsl-lsp-server": "0.14.2"
   }
 }

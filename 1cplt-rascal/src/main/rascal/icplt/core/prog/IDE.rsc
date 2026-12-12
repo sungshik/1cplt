@@ -5,6 +5,7 @@ import Map;
 import Message;
 import ParseTree;
 import Set;
+import String;
 import icplt::core::\chor::IDE;
 import icplt::core::\chor::\semantics::Dynamic;
 import icplt::core::\chor::\semantics::Static;
@@ -33,7 +34,7 @@ void unregister(Language lang = language()) {
 }
 
 Language language() = language(
-    pathConfig(srcs = [|std:///|, |project://1cplt-rascal/src/main/rascal|]),
+    getProjectPathConfig(|project://1cplt-rascal|, mode = interpreter_external()),
     "1CPLT (Program Expressions)",
     {"1cp-prog"},
     "icplt::core::prog::IDE",
@@ -68,7 +69,7 @@ Summary analysisService(loc l, PROG_EXPRESSION e, PROG_CONTEXT c = toProgContext
 
 list[DocumentSymbol] documentSymbolService(start[Prog] input) {
     PROG_EXPRESSION e = toAbstract(input.top.args[0]);
-    
+
     list[DocumentSymbol] symbols = [];
     for (/e1: glob(r, formals, proceds) := e) {
         list[DocumentSymbol] children = [];
@@ -159,7 +160,7 @@ void executionService(directive("#analyze", [], start[Prog] input)) {
         '
         '<toPlainText(final)>
         '";
-    
+
     loc tmp = |tmp:///1cplt/<uuid().authority>/analysis.md|;
     writeFile(tmp, text);
     edit(tmp);
@@ -169,8 +170,17 @@ void executionService(directive("#compile", [], start[Prog] input)) {
     PROG_EXPRESSION e = toAbstract(input.top.args[0]);
     str name = input.src.file[..-4];
     loc directory = input.src.parent + "<name>";
-  
-    for (f <- files(|project://1cplt-rascal/src/main/js/icplt|)) {
+
+    loc icplt = |project://1cplt-rascal/src/main/js/|;
+    try {
+        icplt.ls;
+    } catch _: {
+        icplt = (resolvedCurrentRascalJar().parent + "1cplt.jar!")[scheme = "jar+file"];
+    }
+
+    println("Reading 1CPLT Runtime at <icplt>...");
+
+    for (f <- files(icplt + "icplt"), endsWith(f.path, ".mjs")) {
         copy(f, directory + f.file);
     }
 
@@ -189,7 +199,7 @@ void executionService(directive("#execute", [], start[Prog] input)) {
     loc directory = input.src.parent + "<name>";
 
     int pid = execAsync("node", args = ["main.mjs"], workingDir = directory, callback = void() {
-        loc document = directory + "execution.md";
+        loc document = directory + "EXECUTION.md";
         println("Ended executing <name> (#<pid>)");
         edit(document);
         println("Opened <document>");

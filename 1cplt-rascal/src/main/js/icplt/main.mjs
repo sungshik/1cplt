@@ -80,8 +80,8 @@ if (process.argv.length == 2) {
         Process.awaitTermination(Object.values(hosts), () => {
           const end = new Date();
 
-          // Write execution.md
-          const path = 'execution.md';
+          // Write EXECUTION.md
+          const path = 'EXECUTION.md';
           node_fs.rmSync(path, { force: true });
           const writeStream = node_fs.createWriteStream(path, { flags: 'a' });
           writeStream.write(`# Execution

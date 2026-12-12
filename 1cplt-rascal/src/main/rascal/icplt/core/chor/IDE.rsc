@@ -21,7 +21,7 @@ void unregister(Language lang = language()) {
 }
 
 Language language() = language(
-    pathConfig(srcs = [|std:///|, |project://1cplt-rascal/src/main/rascal|]),
+    getProjectPathConfig(|project://1cplt-rascal|, mode = interpreter_external()),
     "1CPLT (Choreography Expressions)",
     {"1cp-chor"},
     "icplt::core::chor::IDE",
@@ -136,5 +136,5 @@ str toLabel(str _: /^<name:[@0-9A-Za-z.]+>$/)
 /*                                 `foreach`                                  */
 /* -------------------------------------------------------------------------- */
 
-str toLabel(str _: /^\(foreach\<[@0-9A-Za-z\ :;{}|]+\> <name:[0-9A-Za-z]+>, [0-9]*\).elem$/)
+str toLabel(str _: /^\(foreach\<[@0-9A-Za-z\ :;{}\[\]|]+\> <name:[0-9A-Za-z]+>, [0-9]*\).elem$/)
     = "<name>." ;
