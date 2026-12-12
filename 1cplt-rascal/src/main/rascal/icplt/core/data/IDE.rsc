@@ -20,7 +20,7 @@ void unregister(Language lang = language()) {
 }
 
 Language language() = language(
-    getProjectPathConfig(|project://1cplt-rascal|, mode = interpreter_external()),
+    getProjectPathConfig(|project://1cplt-rascal|, mode = interpreterExternal()),
     "1CPLT (Data Expressions)",
     {"1cp-data"},
     "icplt::core::data::IDE",

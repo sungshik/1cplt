@@ -34,7 +34,7 @@ void unregister(Language lang = language()) {
 }
 
 Language language() = language(
-    getProjectPathConfig(|project://1cplt-rascal|, mode = interpreter_external()),
+    getProjectPathConfig(|project://1cplt-rascal|, mode = interpreterExternal()),
     "1CPLT (Program Expressions)",
     {"1cp-prog"},
     "icplt::core::prog::IDE",
