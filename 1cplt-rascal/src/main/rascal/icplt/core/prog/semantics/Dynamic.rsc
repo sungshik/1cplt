@@ -18,9 +18,9 @@ data PROG_STATE = state(set[map[PID, tuple[CHOR_STATE, CHOR_EXPRESSION]]] alts) 
 
 PROG_STATE toProgState(PROG_EXPRESSION e) {
     map[PID, map[DATA_VARIABLE, DATA_EXPRESSION]] phis
-        = (rk: toPhi(formals, actuals) + ("self": val(rk)) | /proc(PID rk: <r, _>, actuals, _) := e, /glob(r, formals, _) := e) ;
+        = (rk: toPhi(formals, actuals) + ("self": val(rk)) | /proc(PID rk: <r, _>, actuals, _) := e, /role(r, formals, _) := e) ;
     map[PID, map[CHOR_VARIABLE, CHOR_EXPRESSION]] psis
-        = (rk: (xChor: eChor | proced(xChor, eChor) <- proceds) | /proc(PID rk: <r, _>, _, _) := e, /glob(r, _, proceds) := e) ;
+        = (rk: (xChor: eChor | proced(xChor, eChor) <- proceds) | /proc(PID rk: <r, _>, _, _) := e, /role(r, _, proceds) := e) ;
 
     map[PID, tuple[CHOR_STATE, CHOR_EXPRESSION]] alt
         = (rk: <state(phis[rk], psis[rk], {}), eChor> | rk <- phis, rk in psis, /proc(rk, _, eChor) := e);

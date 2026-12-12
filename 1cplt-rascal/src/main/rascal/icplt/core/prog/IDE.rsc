@@ -63,7 +63,7 @@ Summary analysisService(loc l, PROG_EXPRESSION e, PROG_CONTEXT c = toProgContext
 
     Summary analysis = summary(l);
     analysis.messages += {<m.at, m> | m <- analyze(c, e)};
-    analysis.documentation += {*analysisService(l, eChor, c = cChor, p = just("<p>")).documentation | /glob(p, _, proceds) := e, /proced(_, eChor) := proceds};
+    analysis.documentation += {*analysisService(l, eChor, c = cChor, p = just("<p>")).documentation | /role(p, _, proceds) := e, /proced(_, eChor) := proceds};
     return analysis;
 }
 
@@ -71,7 +71,7 @@ list[DocumentSymbol] documentSymbolService(start[Prog] input) {
     PROG_EXPRESSION e = toAbstract(asProgExpression(input));
 
     list[DocumentSymbol] symbols = [];
-    for (/e1: glob(r, formals, proceds) := e) {
+    for (/e1: role(r, formals, proceds) := e) {
         list[DocumentSymbol] children = [];
         children += [symbol("<xData>", DocumentSymbolKind::\field(), f.src, detail="<toStr(tData)>") | f: formal(xData, tData, _) <- formals];
         children += [symbol("<xChor>", DocumentSymbolKind::\method(), p.src) | p: proced(xChor, _) <- proceds, |unknown:///| != p.src];
@@ -134,7 +134,7 @@ void executionService(directive("#analyze", [], start[Prog] input)) {
             for (alt <- s.alts) {
                 ret += {_, _, *_} := s.alts ? "Alternative <i>:\n" : "";
                 ret += {_, _, *_} := s.alts ? "\n" : "";
-                for (/proc(rk: <r, _>, _, _) := e, /glob(r, formals, _) := e) {
+                for (/proc(rk: <r, _>, _, _) := e, /role(r, formals, _) := e) {
                     ret += "  - <toStr(val(rk))>\n";
                     ret += "\n";
                     for (/formal(xData, _, _) := formals) {
@@ -212,5 +212,5 @@ list[InlayHint] inlayHintService(start[Prog] input) {
 }
 
 list[InlayHint] inlayHintService(PROG_EXPRESSION e) {
-    return [*inlayHintService(eChor, name = g.cardinality == "1" ? "<r>" : "self") | /g: glob(r, _, proceds) := e, proced(_, eChor) <- proceds];
+    return [*inlayHintService(eChor, name = g.cardinality == "1" ? "<r>" : "self") | /g: role(r, _, proceds) := e, proced(_, eChor) <- proceds];
 }
