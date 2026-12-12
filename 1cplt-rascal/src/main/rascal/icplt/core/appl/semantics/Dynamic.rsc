@@ -2,13 +2,12 @@ module icplt::core::\appl::\semantics::Dynamic
 
 import List;
 import Message;
-import util::Maybe;
-
+import icplt::core::\appl::\syntax::Abstract;
 import icplt::core::\chor::\semantics::Dynamic;
 import icplt::core::\chor::\syntax::Abstract;
 import icplt::core::\data::\semantics::Dynamic;
 import icplt::core::\data::\syntax::Abstract;
-import icplt::core::\appl::\syntax::Abstract;
+import util::Maybe;
 
 /*
  * Contexts

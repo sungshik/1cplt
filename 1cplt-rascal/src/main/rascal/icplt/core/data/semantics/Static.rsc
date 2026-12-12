@@ -3,9 +3,8 @@ module icplt::core::\data::\semantics::Static
 import List;
 import Message;
 import Node;
-import util::Maybe;
-
 import icplt::core::\data::\syntax::Abstract;
+import util::Maybe;
 
 /*
  * Contexts

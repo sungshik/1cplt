@@ -1,4 +1,5 @@
 module icplt::core::\data::\syntax::Abstract
+
 extend icplt::core::\util::\syntax::Abstract;
 
 import Boolean;

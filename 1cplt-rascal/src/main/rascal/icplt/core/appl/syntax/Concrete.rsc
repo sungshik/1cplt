@@ -1,4 +1,5 @@
 module icplt::core::\appl::\syntax::Concrete
+
 extend icplt::core::\chor::\syntax::Concrete;
 extend icplt::core::\data::\syntax::Concrete;
 extend icplt::core::\util::\syntax::Concrete;

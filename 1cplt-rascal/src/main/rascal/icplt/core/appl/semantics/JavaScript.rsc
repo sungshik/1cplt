@@ -1,8 +1,8 @@
 module icplt::core::\appl::\semantics::JavaScript
 
 import List;
-import icplt::core::\chor::\semantics::JavaScript;
 import icplt::core::\appl::\syntax::Abstract;
+import icplt::core::\chor::\semantics::JavaScript;
 
 str toJavaScript(APPL_EXPRESSION e) {
     return

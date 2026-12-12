@@ -1,8 +1,7 @@
 module icplt::core::Main
 
-import util::LanguageServer;
-
 import icplt::core::\appl::IDE;
+import util::LanguageServer;
 
 void main() {
     Language lang = language()[name = "1CPLT"][extensions = {"1cp"}];

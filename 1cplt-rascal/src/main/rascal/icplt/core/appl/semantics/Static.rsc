@@ -2,13 +2,12 @@ module icplt::core::\appl::\semantics::Static
 
 import List;
 import Message;
-import util::Maybe;
-
+import icplt::core::\appl::\syntax::Abstract;
 import icplt::core::\chor::\semantics::Static;
 import icplt::core::\chor::\syntax::Abstract;
 import icplt::core::\data::\semantics::Static;
 import icplt::core::\data::\syntax::Abstract;
-import icplt::core::\appl::\syntax::Abstract;
+import util::Maybe;
 
 /*
  * Contexts

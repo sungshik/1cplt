@@ -2,9 +2,9 @@ module icplt::core::\appl::\semantics::JSON
 
 import List;
 import String;
-import icplt::core::\data::\semantics::JSON;
 import icplt::core::\appl::\semantics::Dynamic;
 import icplt::core::\appl::\syntax::Abstract;
+import icplt::core::\data::\semantics::JSON;
 
 str toJSON(APPL_EXPRESSION e) {
     list[APPL_EXPRESSION] globs = [ei | /ei: role(_, _, _) := e];

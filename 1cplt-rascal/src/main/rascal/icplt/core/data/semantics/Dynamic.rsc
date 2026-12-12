@@ -1,9 +1,8 @@
 module icplt::core::\data::\semantics::Dynamic
 
 import List;
-import util::Math;
-
 import icplt::core::\data::\syntax::Abstract;
+import util::Math;
 
 /*
  * States

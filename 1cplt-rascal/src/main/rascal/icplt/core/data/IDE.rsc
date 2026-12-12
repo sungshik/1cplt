@@ -2,14 +2,13 @@ module icplt::core::\data::IDE
 
 import Message;
 import ParseTree;
-import util::LanguageServer;
-import util::Maybe;
-import util::Reflective;
-
 import icplt::core::\data::\semantics::Dynamic;
 import icplt::core::\data::\semantics::Static;
 import icplt::core::\data::\syntax::Abstract;
 import icplt::core::\data::\syntax::Concrete;
+import util::LanguageServer;
+import util::Maybe;
+import util::Reflective;
 
 void register(Language lang = language()) {
     registerLanguage(lang);
