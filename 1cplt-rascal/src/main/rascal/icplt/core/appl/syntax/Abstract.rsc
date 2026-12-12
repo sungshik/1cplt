@@ -30,9 +30,9 @@ APPL_EXPRESSION toAbstract(e: (ApplExpression) `<Directive _>`)
 APPL_EXPRESSION toAbstract(e: (ApplExpression) `<ApplExpression e1> <ApplExpression e2>`)
     = par(toAbstract(e1), toAbstract(e2)) [src = e.src] ;
 
-@autoName test bool _188f7be011594b42859e2b2e53354518() = compare(toAbstract(parse(#ApplExpression, "role @alice()")), role("@alice", [], [proced("main", skip())])) ;
-@autoName test bool _26025a27fd6df3a230c1cd61e9cc3800() = compare(toAbstract(parse(#ApplExpression, "process @alice[5]()")), proc(<"@alice", 5>, [], CHOR_EXPRESSION::var("main"))) ;
-@autoName test bool _0d58009016b73b8d3b74369c80d1e905() = compare(toAbstract(parse(#ApplExpression, "role @alice() role @bob() role @carol()")), par(par(role("@alice", [], [proced("main", skip())]), role("@bob", [], [proced("main", skip())])), role("@carol", [], [proced("main", skip())]))) ;
+@autoName test bool _a306c1ab864467437c2d74a254b59044() = compare(toAbstract(parse(#ApplExpression, "role @alice()")), role("@alice", [], [proced("main", skip())])) ;
+@autoName test bool _0d3de55fdfb85163e2982594978c6d0d() = compare(toAbstract(parse(#ApplExpression, "process @alice[5]()")), proc(<"@alice", 5>, [], CHOR_EXPRESSION::var("main"))) ;
+@autoName test bool _695d97fadaac375df80884980119324f() = compare(toAbstract(parse(#ApplExpression, "role @alice() role @bob() role @carol()")), par(par(role("@alice", [], [proced("main", skip())]), role("@bob", [], [proced("main", skip())])), role("@carol", [], [proced("main", skip())]))) ;
 
 /*
  * Expressions: Role definitions
@@ -47,14 +47,14 @@ APPL_EXPRESSION toAbstract(e: (RoleDefinition) `role <Role r>(<{FormalParameter 
 APPL_EXPRESSION toAbstract(e: (RoleDefinition) `role* <Role r>(<{FormalParameter ","}* formals>) { <Procedure* proceds> }`)
     = role(toAbstract(r), [*toAbstract(formal) | formal <- formals], addMain([toAbstract(proced) | proced <- proceds])) [src = e.src] [rSrc = r.src] [cardinality = "*"] ;
 
-@autoName test bool _a0d8241b9ec7d41f1cb9372786241862() = compare(toAbstract(parse(#RoleDefinition, "role @alice()")), role("@alice", [], [proced("main", skip())])) ;
-@autoName test bool _962c69b029ef07d6d4ac4f3c7b8f2c93() = compare(toAbstract(parse(#RoleDefinition, "role @alice(x: number, y: boolean)")), role("@alice", [formal("x", number(), nothing()), formal("y", boolean(), nothing())], [proced("main", skip())], cardinality = "*")) ;
-@autoName test bool _116163570990e6652a1a44ee8180e39a() = compare(toAbstract(parse(#RoleDefinition, "role* @alice()")), role("@alice", [], [proced("main", skip())], cardinality = "*")) ;
-@autoName test bool _87e1c38bb255596b0afc5e7e1dda9736() = compare(toAbstract(parse(#RoleDefinition, "role* @alice(x: number, y: boolean)")), role("@alice", [formal("x", number(), nothing()), formal("y", boolean(), nothing())], [proced("main", skip())])) ;
-@autoName test bool _66dc133fceb5edbca164a2fda680c25c() = compare(toAbstract(parse(#RoleDefinition, "role @alice() { main: assign assign: x := 5 }")), role("@alice", [], [proced("main", CHOR_EXPRESSION::var("assign")), proced("assign", asgn("x", val(5)))])) ;
-@autoName test bool _19db31d78d64c11d0809086d1f97dd29() = compare(toAbstract(parse(#RoleDefinition, "role @alice(x: number, y: boolean) { main: assign assign: x := 5 }")), role("@alice", [formal("x", number(), nothing()), formal("y", boolean(), nothing())], [proced("main", CHOR_EXPRESSION::var("assign")), proced("assign", asgn("x", val(5)))])) ;
-@autoName test bool _d27510daff88d7c55adfcf93fbc6ca43() = compare(toAbstract(parse(#RoleDefinition, "role* @alice() { main: assign assign: x := 5 }")), role("@alice", [], [proced("main", CHOR_EXPRESSION::var("assign")), proced("assign", asgn("x", val(5)))], cardinality = "*")) ;
-@autoName test bool _6e9fc30b96310237dcc8c4ecabfb667b() = compare(toAbstract(parse(#RoleDefinition, "role* @alice(x: number, y: boolean) { main: assign assign: x := 5 }")), role("@alice", [formal("x", number(), nothing()), formal("y", boolean(), nothing())], [proced("main", CHOR_EXPRESSION::var("assign")), proced("assign", asgn("x", val(5)))], cardinality = "*")) ;
+@autoName test bool _cd77dd2d38454cc0378c9a3958261d70() = compare(toAbstract(parse(#RoleDefinition, "role @alice()")), role("@alice", [], [proced("main", skip())])) ;
+@autoName test bool _a1b626b069c3e2735f8d74de527a7e04() = compare(toAbstract(parse(#RoleDefinition, "role @alice(x: number, y: boolean)")), role("@alice", [formal("x", number(), nothing()), formal("y", boolean(), nothing())], [proced("main", skip())], cardinality = "*")) ;
+@autoName test bool _5361d59083f3d430a8d6a5065a3ef151() = compare(toAbstract(parse(#RoleDefinition, "role* @alice()")), role("@alice", [], [proced("main", skip())], cardinality = "*")) ;
+@autoName test bool _f44942b1fbee7c3e9a1ec83270a60faa() = compare(toAbstract(parse(#RoleDefinition, "role* @alice(x: number, y: boolean)")), role("@alice", [formal("x", number(), nothing()), formal("y", boolean(), nothing())], [proced("main", skip())])) ;
+@autoName test bool _8f6cec07b6a6c410d10aa4a23880a164() = compare(toAbstract(parse(#RoleDefinition, "role @alice() { main: assign assign: x := 5 }")), role("@alice", [], [proced("main", CHOR_EXPRESSION::var("assign")), proced("assign", asgn("x", val(5)))])) ;
+@autoName test bool _49b0f9a0e370cb73f0583575c25b2065() = compare(toAbstract(parse(#RoleDefinition, "role @alice(x: number, y: boolean) { main: assign assign: x := 5 }")), role("@alice", [formal("x", number(), nothing()), formal("y", boolean(), nothing())], [proced("main", CHOR_EXPRESSION::var("assign")), proced("assign", asgn("x", val(5)))])) ;
+@autoName test bool _67bc7feabd1d822e223aaeb2b7173551() = compare(toAbstract(parse(#RoleDefinition, "role* @alice() { main: assign assign: x := 5 }")), role("@alice", [], [proced("main", CHOR_EXPRESSION::var("assign")), proced("assign", asgn("x", val(5)))], cardinality = "*")) ;
+@autoName test bool _2486285c36ec7ead43644ebc8bc5b774() = compare(toAbstract(parse(#RoleDefinition, "role* @alice(x: number, y: boolean) { main: assign assign: x := 5 }")), role("@alice", [formal("x", number(), nothing()), formal("y", boolean(), nothing())], [proced("main", CHOR_EXPRESSION::var("assign")), proced("assign", asgn("x", val(5)))], cardinality = "*")) ;
 
 private list[PROCEDURE] addMain(list[PROCEDURE] proceds)
     = proceds + ((/proced("main", _) := proceds) ? [] : [proced("main", skip())]) ;

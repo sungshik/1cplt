@@ -86,20 +86,20 @@ list[Message] analyze(APPL_CONTEXT c, APPL_EXPRESSION e) {
     return messages;
 }
 
-@autoName test bool _b8e7d763da5a5bb7d3a7024aa1118762() = ret := analyze(role("@alice", [], [])) && [] := ret ;
-@autoName test bool _6abbd534b41e09f07bc0e3e0197a957f() = ret := analyze(role("@alice", [formal("i", number(), just(val(5)))], [proced("main", comm(val(6), val(<"@alice", 0>), "i", skip()))])) && [_] := ret ;
-@autoName test bool _5efe0ba0aa9e0fe8f3fa38ed38d35c2d() = ret := analyze(par(role("@alice", [], []), proc(<"@alice", 5>, [], skip()))) && [] := ret ;
-@autoName test bool _7c56d024d977dc0c681ffcacafbd0108() = ret := analyze(par(role("@alice", [], []), role("@alice", [], []))) && [_] := ret ;
-@autoName test bool _5a04ac6def6d4f081e22545e49795b17() = ret := analyze(par(role("@alice", [], []), par(proc(<"@alice", 5>, [], skip()), proc(<"@alice", 5>, [], skip())))) && [_] := ret ;
-@autoName test bool _5d771dd9d14d752c9147400ed98d8796() = ret := analyze(role("@alice", [], [proced("skip", skip())])) && [] := ret ;
-@autoName test bool _8e612125be79ac69fee312d0f915fa94() = ret := analyze(role("@alice", [], [proced("skip", skip()), proced("skip", skip())])) && [_] := ret ;
-@autoName test bool _da4dfe5754a49ca089632ace92f416c4() = ret := analyze(role("@alice", [formal("i", number(), nothing())], [])) && [] := ret ;
-@autoName test bool _a548c231366652aaf99407c4ea98c702() = ret := analyze(role("@alice", [formal("i", number(), nothing()), formal("i", boolean(), nothing())], [])) && [_] := ret ;
-@autoName test bool _c5e341b399c56590dd7de1823158b9d4() = ret := analyze(par(role("@alice", [formal("i", number(), nothing())], []), proc(<"@alice", 5>, [actual("i", just(val(5)))], skip()))) && [] := ret ;
-@autoName test bool _d82ec25b7d1b8bb835a5f8f7a6cc9adf() = ret := analyze(par(role("@alice", [formal("i", number(), nothing())], []), proc(<"@alice", 5>, [actual("i", just(val(5))), actual("i", just(val(6)))], skip()))) && [_] := ret ;
-@autoName test bool _444d4a5e40d1a252d5577f469d99b8a0() = ret := analyze(par(role("@alice", [], []), proc(<"@alice", 5>, [actual("i", just(val(5)))], skip()))) && [_] := ret ;
-@autoName test bool _c8bb5880106e3f933fa0daee168d4660() = ret := analyze(par(role("@alice", [formal("i", number(), just(val(5)))], []), proc(<"@alice", 5>, [], skip()))) && [] := ret ;
-@autoName test bool _3068e68b8715dcbd136cb1796e43676b() = ret := analyze(par(role("@alice", [formal("i", number(), nothing())], []), proc(<"@alice", 5>, [], skip()))) && [_] := ret ;
-@autoName test bool _c90632146b421f953ff22a660df74c07() = ret := analyze(par(role("@alice", [formal("i", number(), nothing())], []), proc(<"@alice", 5>, [actual("i", just(val(true)))], skip()))) && [_] := ret ;
-@autoName test bool _ce1f2375b783aecd1c00b53175f90c23() = ret := analyze(par(role("@alice", [formal("i", number(), just(val(5)))], []), proc(<"@alice", 5>, [], asgn("i", val(true))))) && [_] := ret ;
-@autoName test bool _c1370a139a258f0c719542317ed288b1() = ret := analyze(par(role("@alice", [], []), proc(<"@bob", 5>, [], skip()))) && [_] := ret ;
+@autoName test bool _1ca0ab15f574c418e8eff16f2506d168() = ret := analyze(role("@alice", [], [])) && [] := ret ;
+@autoName test bool _65662e3a1d0eef63a58b2d820636cbb8() = ret := analyze(role("@alice", [formal("i", number(), just(val(5)))], [proced("main", comm(val(6), val(<"@alice", 0>), "i", skip()))])) && [_] := ret ;
+@autoName test bool _4a587a0d4df77bbc219bcc05abce2e4c() = ret := analyze(par(role("@alice", [], []), proc(<"@alice", 5>, [], skip()))) && [] := ret ;
+@autoName test bool _e191ba79a8ce8a8ffdbe659aeeb72a2f() = ret := analyze(par(role("@alice", [], []), role("@alice", [], []))) && [_] := ret ;
+@autoName test bool _3c1ead34a7e10827cf16bdbaa1e33f32() = ret := analyze(par(role("@alice", [], []), par(proc(<"@alice", 5>, [], skip()), proc(<"@alice", 5>, [], skip())))) && [_] := ret ;
+@autoName test bool _e335e1e8347b01da3dc04309bdd2cdf5() = ret := analyze(role("@alice", [], [proced("skip", skip())])) && [] := ret ;
+@autoName test bool _cc7016f0dc3757b74a8ab51248aa971b() = ret := analyze(role("@alice", [], [proced("skip", skip()), proced("skip", skip())])) && [_] := ret ;
+@autoName test bool _333be4d06f58469b1deba66f99fc3c8f() = ret := analyze(role("@alice", [formal("i", number(), nothing())], [])) && [] := ret ;
+@autoName test bool _f801b49a2582244bd9079d7fbff3f07e() = ret := analyze(role("@alice", [formal("i", number(), nothing()), formal("i", boolean(), nothing())], [])) && [_] := ret ;
+@autoName test bool _addc4a76eeed5c18eae2ac3850788f3a() = ret := analyze(par(role("@alice", [formal("i", number(), nothing())], []), proc(<"@alice", 5>, [actual("i", just(val(5)))], skip()))) && [] := ret ;
+@autoName test bool _410b9d09f59b83e0ac87a3e7045af055() = ret := analyze(par(role("@alice", [formal("i", number(), nothing())], []), proc(<"@alice", 5>, [actual("i", just(val(5))), actual("i", just(val(6)))], skip()))) && [_] := ret ;
+@autoName test bool _71001f7f9884ff92e007578e4cc50a09() = ret := analyze(par(role("@alice", [], []), proc(<"@alice", 5>, [actual("i", just(val(5)))], skip()))) && [_] := ret ;
+@autoName test bool _4f7c9616558dc69bad9e94cd8939dabb() = ret := analyze(par(role("@alice", [formal("i", number(), just(val(5)))], []), proc(<"@alice", 5>, [], skip()))) && [] := ret ;
+@autoName test bool _3fd67695bb26e383b14a20380a2a3f05() = ret := analyze(par(role("@alice", [formal("i", number(), nothing())], []), proc(<"@alice", 5>, [], skip()))) && [_] := ret ;
+@autoName test bool _f548a4bf9f554bf66f594a7863b74431() = ret := analyze(par(role("@alice", [formal("i", number(), nothing())], []), proc(<"@alice", 5>, [actual("i", just(val(true)))], skip()))) && [_] := ret ;
+@autoName test bool _c454de5f4c65942f012ffe1048a041c7() = ret := analyze(par(role("@alice", [formal("i", number(), just(val(5)))], []), proc(<"@alice", 5>, [], asgn("i", val(true))))) && [_] := ret ;
+@autoName test bool _7147db07fffa9c1e16142f6863f8ad95() = ret := analyze(par(role("@alice", [], []), proc(<"@bob", 5>, [], skip()))) && [_] := ret ;

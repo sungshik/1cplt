@@ -34,12 +34,12 @@ tuple[DATA_STATE, DATA_EXPRESSION] normalize(tuple[DATA_STATE, DATA_EXPRESSION] 
 @autoName test bool _decd159ea168593ee1aa9134d93f9932() = normalize(<s2, app("?:", [app("!", [val(false)]), app("-", [app("/", [var("i"), val(1)])]), app("-", [app("%", [var("j"), val(1)])])])>) == <s2, val(-5)> ;
 @autoName test bool _a6969f9e19e055efa6af94bd1bf6ed7a() = normalize(<s2, app("?:", [app("!", [val(false)]), app("-", [app("/", [var("i"), val(0)])]), app("-", [app("%", [var("j"), val(1)])])])>) == <s2, err()> ;
 @autoName test bool _e60e4c8e8027ded4cfd8ead0d40ebedf() = normalize(<s2, app("?:", [app("!", [val(false)]), app("-", [app("/", [var("i"), val(1)])]), app("-", [app("%", [var("j"), val(0)])])])>) == <s2, err()> ;
-@autoName test bool _6f16b496f82be10e27c8219718e5fea4() = normalize(<s1, app("object", [app("prop", [val("x"), val(NULL)])])>) == <s1, val(("x": NULL))> ;
-@autoName test bool _c3d318778296d2fd863e88994c294c33() = normalize(<s1, app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])>) == <s1, val(("x": true, "y": 5, "z": "foo"))> ;
-@autoName test bool _5b604471f3eb4583721c78a9217cdc90() = normalize(<s1, app("object", [app("prop", [val("outer"), app("object", [app("prop", [val("inner"), app("object", [])])])])])>) == <s1, val(("outer": ("inner": ())))> ;
-@autoName test bool _7c32b3b689fdb0dbc2e44a6c4d635ba6() = normalize(<s1, app("object", [app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])])])>) == <s1, val(("x": true, "y": 5, "z": "foo"))> ;
-@autoName test bool _8ad52b6e00f87ffd6498e7163a72a3e3() = normalize(<s1, app("object", [app("prop", [val("x"), val(false)]), app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])])])>) == <s1, val(("x": true, "y": 5, "z": "foo"))> ;
-@autoName test bool _91946b1aba0ac9307de46787b3bb6891() = normalize(<s1, app("object", [app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])]), app("prop", [val("x"), val(false)])])>) == <s1, val(("x": false, "y": 5, "z": "foo"))> ;
+@autoName test bool _f2994f5ed0aed0b1b574e93c55975b6d() = normalize(<s1, app("object", [app("prop", [val("x"), val(NULL)])])>) == <s1, val(("x": NULL))> ;
+@autoName test bool _bf1de032d13c325713453ed84257bab2() = normalize(<s1, app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])>) == <s1, val(("x": true, "y": 5, "z": "foo"))> ;
+@autoName test bool _39351cfb87ef69b468d960882b254051() = normalize(<s1, app("object", [app("prop", [val("outer"), app("object", [app("prop", [val("inner"), app("object", [])])])])])>) == <s1, val(("outer": ("inner": ())))> ;
+@autoName test bool _82c2fda5be431447a269a356bfd50596() = normalize(<s1, app("object", [app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])])])>) == <s1, val(("x": true, "y": 5, "z": "foo"))> ;
+@autoName test bool _bb72e5f6de332fef1656b597e5a0de08() = normalize(<s1, app("object", [app("prop", [val("x"), val(false)]), app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])])])>) == <s1, val(("x": true, "y": 5, "z": "foo"))> ;
+@autoName test bool _e14db3b178d8feef35fa89eded93f10e() = normalize(<s1, app("object", [app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])]), app("prop", [val("x"), val(false)])])>) == <s1, val(("x": false, "y": 5, "z": "foo"))> ;
 
 /*
  * Reduction
@@ -288,7 +288,7 @@ tuple[DATA_STATE, DATA_EXPRESSION] reduce(<DATA_STATE s, DATA_EXPRESSION _: app(
 tuple[DATA_STATE, DATA_EXPRESSION] reduce(<DATA_STATE s, DATA_EXPRESSION _: app("spread", [val(OBJECT m)])>)
     = <s, val(m)> ;
 
-@autoName test bool _f8ff0a3a2a1eda5510d2031093eea3fd() = reduce(<s1, app("prop", [val("x"), val(NULL)])>) == <s1, val(("x": NULL))> ;
+@autoName test bool _1bdb06942c461f19251f374ba4308caf() = reduce(<s1, app("prop", [val("x"), val(NULL)])>) == <s1, val(("x": NULL))> ;
 @autoName test bool _785194601d18494674ada47bbf867957() = reduce(<s1, app("spread", [val(("x": true, "y": 5, "z": "foo"))])>) == <s1, val(("x": true, "y": 5, "z": "foo"))> ;
 @autoName test bool _19d92c7c76e0f1475befa2a8667ed55c() = reduce(<s1, app("object", [])>) == <s1, val(())> ;
 @autoName test bool _9b95cbe60d6ff840c0cbc34303ffcca0() = reduce(<s1, app("object", [val(("x": NULL))])>) == <s1, val(("x": NULL))> ;
