@@ -17,7 +17,7 @@ data PROG_EXPRESSION(loc src = |unknown:///|)
     = empty()
     | role(ROLE r, list[PARAMETER] formals, list[PROCEDURE] proceds, loc rSrc = |unknown:///|, str cardinality = "1")
     | proc(PID rk, list[PARAMETER] actuals, CHOR_EXPRESSION eChor, loc rkSrc = |unknown:///|)
-    | seq(PROG_EXPRESSION e1, PROG_EXPRESSION e2)
+    | par(PROG_EXPRESSION e1, PROG_EXPRESSION e2)
     ;
 
 PROG_EXPRESSION toAbstract(e: (ProgExpression) `<RoleDefinition e1>`)
@@ -27,11 +27,11 @@ PROG_EXPRESSION toAbstract(e: (ProgExpression) `<ProcessDefinition e1>`)
 PROG_EXPRESSION toAbstract(e: (ProgExpression) `<Directive _>`)
     = empty() [src = e.src] ;
 PROG_EXPRESSION toAbstract(e: (ProgExpression) `<ProgExpression e1> <ProgExpression e2>`)
-    = seq(toAbstract(e1), toAbstract(e2)) [src = e.src] ;
+    = par(toAbstract(e1), toAbstract(e2)) [src = e.src] ;
 
 @autoName test bool _188f7be011594b42859e2b2e53354518() = compare(toAbstract(parse(#ProgExpression, "role @alice()")), role("@alice", [], [proced("main", skip())])) ;
 @autoName test bool _26025a27fd6df3a230c1cd61e9cc3800() = compare(toAbstract(parse(#ProgExpression, "process @alice[5]()")), proc(<"@alice", 5>, [], CHOR_EXPRESSION::var("main"))) ;
-@autoName test bool _0d58009016b73b8d3b74369c80d1e905() = compare(toAbstract(parse(#ProgExpression, "role @alice() role @bob() role @carol()")), seq(seq(role("@alice", [], [proced("main", skip())]), role("@bob", [], [proced("main", skip())])), role("@carol", [], [proced("main", skip())]))) ;
+@autoName test bool _0d58009016b73b8d3b74369c80d1e905() = compare(toAbstract(parse(#ProgExpression, "role @alice() role @bob() role @carol()")), par(par(role("@alice", [], [proced("main", skip())]), role("@bob", [], [proced("main", skip())])), role("@carol", [], [proced("main", skip())]))) ;
 
 /*
  * Expressions: Role definitions
