@@ -7,12 +7,12 @@ import util::UUID;
 
 // TODO: Make it work on Windows
 int execAsync(str processCommand, loc workingDir = |cwd:///|, list[str] args = [], map[str, str] env = (), void() callback = void () {;}) {
-    
+
     // Define a few locations
     loc directory = |tmp:///| + uuid().authority;
     loc begin = directory + "begin.sh";
     loc end = directory + "end.txt";
-    
+
     // Create a script in `directory` that: (1) begins the execution of
     // `processCommand` on `args`; (2) creates a file to signal when/that the
     // execution has ended.

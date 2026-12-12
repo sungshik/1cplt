@@ -2,15 +2,14 @@ module icplt::core::\chor::IDE
 
 import Message;
 import ParseTree;
+import icplt::core::\chor::\semantics::Static;
+import icplt::core::\chor::\syntax::Abstract;
+import icplt::core::\chor::\syntax::Concrete;
+import icplt::core::\data::IDE;
+import icplt::core::\data::\semantics::Static;
 import util::LanguageServer;
 import util::Maybe;
 import util::Reflective;
-
-import icplt::core::\chor::\syntax::Abstract;
-import icplt::core::\chor::\syntax::Concrete;
-import icplt::core::\chor::\semantics::Static;
-import icplt::core::\data::IDE;
-import icplt::core::\data::\semantics::Static;
 
 void register(Language lang = language()) {
     registerLanguage(lang);
@@ -21,7 +20,7 @@ void unregister(Language lang = language()) {
 }
 
 Language language() = language(
-    getProjectPathConfig(|project://1cplt-rascal|, mode = interpreter_external()),
+    getProjectPathConfig(|project://1cplt-rascal|, mode = interpreterExternal()),
     "1CPLT (Choreography Expressions)",
     {"1cp-chor"},
     "icplt::core::chor::IDE",

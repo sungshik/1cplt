@@ -1,19 +1,19 @@
-module icplt::core::\prog::\semantics::JSON
+module icplt::core::\appl::\semantics::JSON
 
 import List;
 import String;
+import icplt::core::\appl::\semantics::Dynamic;
+import icplt::core::\appl::\syntax::Abstract;
 import icplt::core::\data::\semantics::JSON;
-import icplt::core::\prog::\semantics::Dynamic;
-import icplt::core::\prog::\syntax::Abstract;
 
-str toJSON(PROG_EXPRESSION e) {
-    list[PROG_EXPRESSION] globs = [ei | /ei: glob(_, _, _) := e];
-    list[PROG_EXPRESSION] procs = [ei | /ei: proc(_, _, _) := e];
-    
+str toJSON(APPL_EXPRESSION e) {
+    list[APPL_EXPRESSION] globs = [ei | /ei: role(_, _, _) := e];
+    list[APPL_EXPRESSION] procs = [ei | /ei: proc(_, _, _) := e];
+
     str s =
         "{
         '  \"schemas\": {
-        '    <for (glob(r, formals, _) <- globs) {>
+        '    <for (role(r, formals, _) <- globs) {>
         '    \"<r>\": {
         '      \"type\": \"object\",
         '      \"properties\": {
@@ -33,7 +33,7 @@ str toJSON(PROG_EXPRESSION e) {
         '    <}>
         '  },
         '  \"init\": {
-        '    <for (proc(<r, k>, actuals, _) <- procs, /glob(r, formals, _) := globs, phi := toPhi(formals, actuals)) {>
+        '    <for (proc(<r, k>, actuals, _) <- procs, /role(r, formals, _) := globs, phi := toPhi(formals, actuals)) {>
         '    \"<k == 0 ? "<r>" : "<r>[<k>]">\": {
         '      <intercalate(", ", ["\"<xData>\": <toJSON(phi[xData])>" | xData <- phi])>
         '    },
@@ -41,14 +41,14 @@ str toJSON(PROG_EXPRESSION e) {
         '  }
         '}
         '";
-    
+
     s = visit (s) { case /,<rest:\s*}>/ => rest };
     return s;
 }
 
-private set[PID] neighborsOf(PID pi, PROG_EXPRESSION e) {
+private set[PID] neighborsOf(PID pi, APPL_EXPRESSION e) {
     set[PID] neighbors = {};
     neighbors += {qj | /proc(pi, actuals, _) := e, /val(PID qj) := actuals};
-    neighbors += {qj | /glob(_, _, proceds) := e, /val(PID qj) := proceds};
+    neighbors += {qj | /role(_, _, proceds) := e, /val(PID qj) := proceds};
     return {qj | PID qj: <_, j> <- neighbors, j >= 0};
 }

@@ -17,6 +17,7 @@ void autoNameTestsLoc(loc l) {
             autoNameTestsLoc(f);
         }
     } else {
+        l = resolveLocation(l)[scheme="file"];
         println("Auto-naming tests at <l>");
         str old = readFile(l);
         str new = autoNameTestsStr(old);

@@ -1,4 +1,5 @@
 module icplt::core::\data::\syntax::Abstract
+
 extend icplt::core::\util::\syntax::Abstract;
 
 import Boolean;
@@ -18,7 +19,7 @@ data DATA_TYPE(loc src = |unknown:///|)
     | number()
     | string()
     | array(DATA_TYPE t)
-    | object(map[str, DATA_TYPE] entries)
+    | object(map[str, DATA_TYPE] props)
     | union(list[DATA_TYPE] types)
     ;
 
@@ -34,8 +35,8 @@ DATA_TYPE toAbstract(t: (DataType) `string`)
     = string() [src = t.src] ;
 DATA_TYPE toAbstract(t: (DataType) `<DataType t1>[]`)
     = array(toAbstract(t1)) [src = t.src] ;
-DATA_TYPE toAbstract(t: (DataType) `{<{DataTypeEntry [;]}* entries> <Semi? _>}`)
-    = object((() | it + toAbstract(entry) | entry <- entries)) [src = t.src] ;
+DATA_TYPE toAbstract(t: (DataType) `{<{DataTypeEntry [;]}* props> <Semi? _>}`)
+    = object((() | it + toAbstract(prop) | prop <- props)) [src = t.src] ;
 DATA_TYPE toAbstract(_: (DataType) `(<DataType t1>)`)
     = toAbstract(t1) ;
 DATA_TYPE toAbstract(t: (DataType) `<DataType t1> | <{DataType [|]}+ t234>`)
@@ -75,8 +76,8 @@ str toStr(DATA_TYPE _: string())
     = "string" ;
 str toStr(DATA_TYPE _: array(t1))
     = "<parens(toStr(t1))>[]" ;
-str toStr(DATA_TYPE _: object(entries))
-    = "{<intercalate("; ", ["<k>: <toStr(entries[k])>" | k <- entries])>}" ;
+str toStr(DATA_TYPE _: object(props))
+    = "{<intercalate("; ", ["<k>: <toStr(props[k])>" | k <- props])>}" ;
 str toStr(DATA_TYPE _: union(types))
     = intercalate(" | ", [toStr(t) | t <- types]) ;
 
@@ -168,7 +169,7 @@ default DATA_EXPRESSION toAbstract(e: (DataExpression) _)
     = val(UNDEFINED) [src = e.src] ;
 
 DATA_EXPRESSION toAbstract(e: (DataExpressionEntry) `<DataVariable x>: <DataExpression e1>`)
-    = app("entry", [val(toAbstract(x)) [src = x.src], toAbstract(e1)]) [src = e.src] ;
+    = app("prop", [val(toAbstract(x)) [src = x.src], toAbstract(e1)]) [src = e.src] ;
 DATA_EXPRESSION toAbstract(e: (DataExpressionEntry) `...<DataExpression e1>`)
     = app("spread", [toAbstract(e1)]) [src = e.src] ;
 
@@ -180,13 +181,13 @@ DATA_EXPRESSION toAbstract(e: (DataExpressionEntry) `...<DataExpression e1>`)
 @autoName test bool _2e8e6f9b191b338369e0a6ddf1911799() = compare(toAbstract(parse(#DataExpression, "[true, 5, \"foo\"]")), app("array", [val(true), val(5), val("foo")]));
 @autoName test bool _abf9b70ca937634f70fbf466ca0a55de() = compare(toAbstract(parse(#DataExpression, "[[[]]]")), app("array", [app("array", [app("array", [])])]));
 @autoName test bool _8d9e29199132916b6b840b8e62756792() = compare(toAbstract(parse(#DataExpression, "{}")), app("object", []));
-@autoName test bool _c3fdbe60ae17a63337963854e4ce0820() = compare(toAbstract(parse(#DataExpression, "{x: null}")), app("object", [app("entry", [val("x"), val(NULL)])]));
-@autoName test bool _530518a70f95eb03edcf1d91d003a4da() = compare(toAbstract(parse(#DataExpression, "{x: true, y: 5, z: \"foo\"}")), app("object", [app("entry", [val("x"), val(true)]), app("entry", [val("y"), val(5)]), app("entry", [val("z"), val("foo")])]));
-@autoName test bool _16981e1fe0e50b52be014b752dcae728() = compare(toAbstract(parse(#DataExpression, "{outer: {inner: {}}}")), app("object", [app("entry", [val("outer"), app("object", [app("entry", [val("inner"), app("object", [])])])])]));
-@autoName test bool _ad6d1c5ca8fb5154892e1eec22921edb() = compare(toAbstract(parse(#DataExpression, "{outer: {inner: {},},}")), app("object", [app("entry", [val("outer"), app("object", [app("entry", [val("inner"), app("object", [])])])])]));
-@autoName test bool _56d44464ea9ce6b60502f98aa1b251bc() = compare(toAbstract(parse(#DataExpression, "{...{x: true, y: 5, z: \"foo\"}}")), app("object", [app("spread", [app("object", [app("entry", [val("x"), val(true)]), app("entry", [val("y"), val(5)]), app("entry", [val("z"), val("foo")])])])]));
-@autoName test bool _c54bc9cd026420ad56e61b5f6495c978() = compare(toAbstract(parse(#DataExpression, "{x: false, ...{x: true, y: 5, z: \"foo\"}}")), app("object", [app("entry", [val("x"), val(false)]), app("spread", [app("object", [app("entry", [val("x"), val(true)]), app("entry", [val("y"), val(5)]), app("entry", [val("z"), val("foo")])])])]));
-@autoName test bool _d25e75c706753b27097998b2f8982269() = compare(toAbstract(parse(#DataExpression, "{...{x: true, y: 5, z: \"foo\"}, x: false}")), app("object", [app("spread", [app("object", [app("entry", [val("x"), val(true)]), app("entry", [val("y"), val(5)]), app("entry", [val("z"), val("foo")])])]), app("entry", [val("x"), val(false)])]));
+@autoName test bool _5bc7e30760cbe0e1bd071721e9ae3577() = compare(toAbstract(parse(#DataExpression, "{x: null}")), app("object", [app("prop", [val("x"), val(NULL)])]));
+@autoName test bool _337615749d4670a301664bf17409ae04() = compare(toAbstract(parse(#DataExpression, "{x: true, y: 5, z: \"foo\"}")), app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])]));
+@autoName test bool _b4da5581693163f71abda84f9f703112() = compare(toAbstract(parse(#DataExpression, "{outer: {inner: {}}}")), app("object", [app("prop", [val("outer"), app("object", [app("prop", [val("inner"), app("object", [])])])])]));
+@autoName test bool _b9642dde5fa48dd6b3ef050ddfe07148() = compare(toAbstract(parse(#DataExpression, "{outer: {inner: {},},}")), app("object", [app("prop", [val("outer"), app("object", [app("prop", [val("inner"), app("object", [])])])])]));
+@autoName test bool _7b79a8dadd922b9ebc82812e801c298b() = compare(toAbstract(parse(#DataExpression, "{...{x: true, y: 5, z: \"foo\"}}")), app("object", [app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])])]));
+@autoName test bool _afff728b8b3db42c4e103e13d306b84d() = compare(toAbstract(parse(#DataExpression, "{x: false, ...{x: true, y: 5, z: \"foo\"}}")), app("object", [app("prop", [val("x"), val(false)]), app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])])]));
+@autoName test bool _1260e82dc3f7e7cf4c99a7813a3834db() = compare(toAbstract(parse(#DataExpression, "{...{x: true, y: 5, z: \"foo\"}, x: false}")), app("object", [app("spread", [app("object", [app("prop", [val("x"), val(true)]), app("prop", [val("y"), val(5)]), app("prop", [val("z"), val("foo")])])]), app("prop", [val("x"), val(false)])]));
 @autoName test bool _c39c33a4d2d9cdb8b12432b06ac65ce1() = compare(toAbstract(parse(#DataExpression, "5 as number")), asc(val(5), number())) ;
 @autoName test bool _7b02dfcf7e6daba8fbd6c23fadf4e4a3() = compare(toAbstract(parse(#DataExpression, "(5)")), val(5)) ;
 @autoName test bool _bcd43a547a8e2cee387d7d43d6e1b3b3() = compare(toAbstract(parse(#DataExpression, "{}.x")), app("oaccess", [app("object", []), val("x")])) ;
@@ -231,8 +232,8 @@ str toStr(DATA_EXPRESSION _: val(v)) {
             return "null";
         case STRING s: _:
             return "\"<s>\"";
-        case ARRAY a: _:
-            return "[<intercalate(", ", [toStr(val(vi)) | vi <- a])>]";
+        case ARRAY arr: _:
+            return "[<intercalate(", ", [toStr(val(vi)) | vi <- arr])>]";
         case OBJECT obj: _:
             return "{<intercalate(", ", ["<k>: <toStr(val(obj[k]))>" | k <- sort([*obj<0>])])>}";
         default:
@@ -292,8 +293,18 @@ DATA_VARIABLE toAbstract(x: (DataVariable) _)
 
 alias DATA_VALUE = value ;
 
-DATA_VALUE toAbstract(v: (DataValue) _)
-    = toAbstract(v.args[0]) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Undefined v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Pid v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Null v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Boolean v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Number v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<String v1>`)
+    = toAbstract(v1) ;
 
 /*
  * Values: Undefined

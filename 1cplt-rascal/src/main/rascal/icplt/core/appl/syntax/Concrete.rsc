@@ -1,15 +1,19 @@
-module icplt::core::\prog::\syntax::Concrete
+module icplt::core::\appl::\syntax::Concrete
+
 extend icplt::core::\chor::\syntax::Concrete;
 extend icplt::core::\data::\syntax::Concrete;
 extend icplt::core::\util::\syntax::Concrete;
 
-start syntax Prog = ProgExpression ;
+import Exception;
+import ParseTree;
 
-syntax ProgExpression
+start syntax Appl = ApplExpression ;
+
+syntax ApplExpression
     = RoleDefinition
     | ProcessDefinition
     | Directive
-    > left ProgExpression ProgExpression
+    > left ApplExpression ApplExpression
     ;
 
 syntax RoleDefinition
@@ -38,8 +42,16 @@ syntax ActualParameter
 
 syntax Directive = @category="decorator" [#] (Alpha (Alnum | [_])*) !>> [0-9 A-Z a-z _] \ DataKeyword ;
 
-keyword ProgKeyword =
+keyword ApplKeyword =
     | "process"
     | "role"
     | "self"
     ;
+
+ApplExpression asApplExpression(start[Appl] input) {
+    if (Tree t := input.top, ApplExpression e := t.args[0]) {
+        return e;
+    } else {
+        throw IllegalArgument();
+    }
+}

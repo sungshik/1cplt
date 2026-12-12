@@ -1,4 +1,5 @@
 module icplt::core::\chor::\syntax::Abstract
+
 extend icplt::core::\data::\syntax::Abstract;
 extend icplt::core::\util::\syntax::Abstract;
 
@@ -142,5 +143,5 @@ DATA_EXPRESSION defaultOf(DATA_TYPE _: array(t1))
     = asc(val([]), array(t1)) ;
 DATA_EXPRESSION defaultOf(DATA_TYPE _: union([t1, *_]))
     = defaultOf(t1) ;
-DATA_EXPRESSION defaultOf(DATA_TYPE _: object(entries))
-    = app("object", [app("entry", [val(k), defaultOf(entries[k])]) | k <- entries]) ;
+DATA_EXPRESSION defaultOf(DATA_TYPE _: object(props))
+    = app("object", [app("entry", [val(k), defaultOf(props[k])]) | k <- props]) ;
