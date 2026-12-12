@@ -1,49 +1,49 @@
-module icplt::core::\prog::\syntax::Abstract
+module icplt::core::\appl::\syntax::Abstract
 extend icplt::core::\chor::\syntax::Abstract;
 extend icplt::core::\data::\syntax::Abstract;
 extend icplt::core::\util::\syntax::Abstract;
 
-import icplt::core::\prog::\syntax::Concrete;
+import icplt::core::\appl::\syntax::Concrete;
 import util::Maybe;
 
-default PROG_EXPRESSION toAbstract(e: (ProgExpression) _)
+default APPL_EXPRESSION toAbstract(e: (ApplExpression) _)
     = empty() [src = e.src] ;
 
 /*
  * Expressions
  */
 
-data PROG_EXPRESSION(loc src = |unknown:///|)
+data APPL_EXPRESSION(loc src = |unknown:///|)
     = empty()
     | role(ROLE r, list[PARAMETER] formals, list[PROCEDURE] proceds, loc rSrc = |unknown:///|, str cardinality = "1")
     | proc(PID rk, list[PARAMETER] actuals, CHOR_EXPRESSION eChor, loc rkSrc = |unknown:///|)
-    | par(PROG_EXPRESSION e1, PROG_EXPRESSION e2)
+    | par(APPL_EXPRESSION e1, APPL_EXPRESSION e2)
     ;
 
-PROG_EXPRESSION toAbstract(e: (ProgExpression) `<RoleDefinition e1>`)
+APPL_EXPRESSION toAbstract(e: (ApplExpression) `<RoleDefinition e1>`)
     = toAbstract(e1) ;
-PROG_EXPRESSION toAbstract(e: (ProgExpression) `<ProcessDefinition e1>`)
+APPL_EXPRESSION toAbstract(e: (ApplExpression) `<ProcessDefinition e1>`)
     = toAbstract(e1) ;
-PROG_EXPRESSION toAbstract(e: (ProgExpression) `<Directive _>`)
+APPL_EXPRESSION toAbstract(e: (ApplExpression) `<Directive _>`)
     = empty() [src = e.src] ;
-PROG_EXPRESSION toAbstract(e: (ProgExpression) `<ProgExpression e1> <ProgExpression e2>`)
+APPL_EXPRESSION toAbstract(e: (ApplExpression) `<ApplExpression e1> <ApplExpression e2>`)
     = par(toAbstract(e1), toAbstract(e2)) [src = e.src] ;
 
-@autoName test bool _188f7be011594b42859e2b2e53354518() = compare(toAbstract(parse(#ProgExpression, "role @alice()")), role("@alice", [], [proced("main", skip())])) ;
-@autoName test bool _26025a27fd6df3a230c1cd61e9cc3800() = compare(toAbstract(parse(#ProgExpression, "process @alice[5]()")), proc(<"@alice", 5>, [], CHOR_EXPRESSION::var("main"))) ;
-@autoName test bool _0d58009016b73b8d3b74369c80d1e905() = compare(toAbstract(parse(#ProgExpression, "role @alice() role @bob() role @carol()")), par(par(role("@alice", [], [proced("main", skip())]), role("@bob", [], [proced("main", skip())])), role("@carol", [], [proced("main", skip())]))) ;
+@autoName test bool _188f7be011594b42859e2b2e53354518() = compare(toAbstract(parse(#ApplExpression, "role @alice()")), role("@alice", [], [proced("main", skip())])) ;
+@autoName test bool _26025a27fd6df3a230c1cd61e9cc3800() = compare(toAbstract(parse(#ApplExpression, "process @alice[5]()")), proc(<"@alice", 5>, [], CHOR_EXPRESSION::var("main"))) ;
+@autoName test bool _0d58009016b73b8d3b74369c80d1e905() = compare(toAbstract(parse(#ApplExpression, "role @alice() role @bob() role @carol()")), par(par(role("@alice", [], [proced("main", skip())]), role("@bob", [], [proced("main", skip())])), role("@carol", [], [proced("main", skip())]))) ;
 
 /*
  * Expressions: Role definitions
  */
 
-PROG_EXPRESSION toAbstract(e: (RoleDefinition) `role <Role r>(<{FormalParameter ","}* formals>)`)
+APPL_EXPRESSION toAbstract(e: (RoleDefinition) `role <Role r>(<{FormalParameter ","}* formals>)`)
     = role(toAbstract(r), [*toAbstract(formal) | formal <- formals], addMain([])) [src = e.src] [rSrc = r.src] ;
-PROG_EXPRESSION toAbstract(e: (RoleDefinition) `role* <Role r>(<{FormalParameter ","}* formals>)`)
+APPL_EXPRESSION toAbstract(e: (RoleDefinition) `role* <Role r>(<{FormalParameter ","}* formals>)`)
     = role(toAbstract(r), [*toAbstract(formal) | formal <- formals], addMain([])) [src = e.src] [rSrc = r.src] [cardinality = "*"] ;
-PROG_EXPRESSION toAbstract(e: (RoleDefinition) `role <Role r>(<{FormalParameter ","}* formals>) { <Procedure* proceds> }`)
+APPL_EXPRESSION toAbstract(e: (RoleDefinition) `role <Role r>(<{FormalParameter ","}* formals>) { <Procedure* proceds> }`)
     = role(toAbstract(r), [*toAbstract(formal) | formal <- formals], addMain([toAbstract(proced) | proced <- proceds])) [src = e.src] [rSrc = r.src] ;
-PROG_EXPRESSION toAbstract(e: (RoleDefinition) `role* <Role r>(<{FormalParameter ","}* formals>) { <Procedure* proceds> }`)
+APPL_EXPRESSION toAbstract(e: (RoleDefinition) `role* <Role r>(<{FormalParameter ","}* formals>) { <Procedure* proceds> }`)
     = role(toAbstract(r), [*toAbstract(formal) | formal <- formals], addMain([toAbstract(proced) | proced <- proceds])) [src = e.src] [rSrc = r.src] [cardinality = "*"] ;
 
 @autoName test bool _a0d8241b9ec7d41f1cb9372786241862() = compare(toAbstract(parse(#RoleDefinition, "role @alice()")), role("@alice", [], [proced("main", skip())])) ;
@@ -62,7 +62,7 @@ private list[PROCEDURE] addMain(list[PROCEDURE] proceds)
  * Expressions: Process definitions
  */
 
-PROG_EXPRESSION toAbstract(e: (ProcessDefinition) `process <Pid rk>(<{ActualParameter ","}* actuals>)`)
+APPL_EXPRESSION toAbstract(e: (ProcessDefinition) `process <Pid rk>(<{ActualParameter ","}* actuals>)`)
     = proc(toAbstract(rk), [toAbstract(actual) | actual <- actuals], CHOR_EXPRESSION::var("main")) [src = e.src] [rkSrc = rk.src] ;
 
 @autoName test bool _035a4e7a981e5daf4a3cf169a1989d01() = compare(toAbstract(parse(#ProcessDefinition, "process @alice[5]()")), proc(<"@alice", 5>, [], CHOR_EXPRESSION::var("main"))) ;

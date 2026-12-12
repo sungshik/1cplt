@@ -12,7 +12,7 @@ export function activate(context: vscode.ExtensionContext) {
 		pathConfig: `pathConfig(srcs=[${icplt}], libs=[${rascal}, ${rascalLsp}])`,
 		name: "1CPLT",
 		extensions: ["1cp"],
-		mainModule: "icplt::core::prog::IDE",
+		mainModule: "icplt::core::appl::IDE",
 		mainFunction: "languageContributor"
 	};
 

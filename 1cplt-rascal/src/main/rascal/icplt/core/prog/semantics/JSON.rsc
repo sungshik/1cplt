@@ -1,14 +1,14 @@
-module icplt::core::\prog::\semantics::JSON
+module icplt::core::\appl::\semantics::JSON
 
 import List;
 import String;
 import icplt::core::\data::\semantics::JSON;
-import icplt::core::\prog::\semantics::Dynamic;
-import icplt::core::\prog::\syntax::Abstract;
+import icplt::core::\appl::\semantics::Dynamic;
+import icplt::core::\appl::\syntax::Abstract;
 
-str toJSON(PROG_EXPRESSION e) {
-    list[PROG_EXPRESSION] globs = [ei | /ei: role(_, _, _) := e];
-    list[PROG_EXPRESSION] procs = [ei | /ei: proc(_, _, _) := e];
+str toJSON(APPL_EXPRESSION e) {
+    list[APPL_EXPRESSION] globs = [ei | /ei: role(_, _, _) := e];
+    list[APPL_EXPRESSION] procs = [ei | /ei: proc(_, _, _) := e];
 
     str s =
         "{
@@ -46,7 +46,7 @@ str toJSON(PROG_EXPRESSION e) {
     return s;
 }
 
-private set[PID] neighborsOf(PID pi, PROG_EXPRESSION e) {
+private set[PID] neighborsOf(PID pi, APPL_EXPRESSION e) {
     set[PID] neighbors = {};
     neighbors += {qj | /proc(pi, actuals, _) := e, /val(PID qj) := actuals};
     neighbors += {qj | /role(_, _, proceds) := e, /val(PID qj) := proceds};

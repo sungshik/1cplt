@@ -1,4 +1,4 @@
-module icplt::core::\prog::\semantics::Static
+module icplt::core::\appl::\semantics::Static
 
 import List;
 import Message;
@@ -8,17 +8,17 @@ import icplt::core::\chor::\semantics::Static;
 import icplt::core::\chor::\syntax::Abstract;
 import icplt::core::\data::\semantics::Static;
 import icplt::core::\data::\syntax::Abstract;
-import icplt::core::\prog::\syntax::Abstract;
+import icplt::core::\appl::\syntax::Abstract;
 
 /*
  * Contexts
  */
 
-data PROG_CONTEXT = context(
+data APPL_CONTEXT = context(
     map[ROLE, map[DATA_VARIABLE, DATA_TYPE]] gammas,
     map[ROLE, map[CHOR_VARIABLE, CHOR_TYPE]] deltas) ;
 
-PROG_CONTEXT toProgContext(PROG_EXPRESSION e) {
+APPL_CONTEXT toApplContext(APPL_EXPRESSION e) {
     map[ROLE, map[DATA_VARIABLE, DATA_TYPE]] gammas
         = (r: (xData: tData | formal(xData, tData, _) <- formals) + ("self": pid(r)) | /role(r, formals, _) := e) ;
     map[ROLE, map[CHOR_VARIABLE, CHOR_TYPE]] deltas
@@ -41,18 +41,18 @@ PROG_CONTEXT toProgContext(PROG_EXPRESSION e) {
  * Analysis
  */
 
-list[Message] analyze(PROG_EXPRESSION e)
-    = analyze(toProgContext(e), e) ;
+list[Message] analyze(APPL_EXPRESSION e)
+    = analyze(toApplContext(e), e) ;
 
-list[Message] analyze(PROG_CONTEXT c, PROG_EXPRESSION e) {
+list[Message] analyze(APPL_CONTEXT c, APPL_EXPRESSION e) {
     list[Message] messages = [];
 
     // Check closedness
     messages += [info("Unexpected pid", eData.src) | /eData: val(rk: <_, k>) := e, /proc(rk, _, _) !:= e, 0 <= k];
 
     // Check well-formedness
-    set[PROG_EXPRESSION] duplicateGlobs = {dup | /par(/dup: role(r, _, _), /role(r, _, _)) := e};
-    set[PROG_EXPRESSION] duplicateProcs = {dup | /par(/dup: proc(rk, _, _), /proc(rk, _, _)) := e};
+    set[APPL_EXPRESSION] duplicateGlobs = {dup | /par(/dup: role(r, _, _), /role(r, _, _)) := e};
+    set[APPL_EXPRESSION] duplicateProcs = {dup | /par(/dup: proc(rk, _, _), /proc(rk, _, _)) := e};
     set[PROCEDURE] duplicateProceds = {dup | /role(_, _, [*_, dup: proced(xChor, _), *_, proced(xChor, _), *_]) := e};
     set[PARAMETER] duplicateFormals = {dup | /role(_, [*_, dup: formal(xData, _, _), *_, formal(xData, _, _), *_], _) := e};
     set[PARAMETER] duplicateActuals = {dup | /proc(_, [*_, dup: actual(xData, _), *_, actual(xData, _), *_], _) := e};
@@ -63,11 +63,11 @@ list[Message] analyze(PROG_CONTEXT c, PROG_EXPRESSION e) {
     messages += [warning("Unexpected parameter", formal.xDataSrc) | formal <- duplicateFormals];
     messages += [warning("Unexpected parameter", actual.xDataSrc) | actual <- duplicateActuals];
 
-    set[PROG_EXPRESSION] excessiveProcs = {exc | /g: role(r, _, _) := e, g.cardinality == "1", /par(/exc: proc(<r, _>, _, _), /proc(<r, _>, _, _)) := e};
+    set[APPL_EXPRESSION] excessiveProcs = {exc | /g: role(r, _, _) := e, g.cardinality == "1", /par(/exc: proc(<r, _>, _, _), /proc(<r, _>, _, _)) := e};
     messages += [warning("Unexpected process (single instance role)", proc.rkSrc) | proc <- excessiveProcs - duplicateProcs];
 
     // Check well-typedness of roles
-    c = toProgContext(e);
+    c = toApplContext(e);
     CHOR_CONTEXT cChor = CHOR_CONTEXT::context(c.gammas, c.deltas);
     messages += [*check(tData, context(("self": pid(r))), eData) | /role(r, [*_, formal(_, tData, just(eData)), *_], _) := e];
     messages += [*check(chor(r), cChor, eChor)| /role(r, _, [*_, proced(_, eChor), *_]) := e];

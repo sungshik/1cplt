@@ -1,4 +1,4 @@
-module icplt::core::\prog::\semantics::Dynamic
+module icplt::core::\appl::\semantics::Dynamic
 
 import List;
 import Message;
@@ -8,15 +8,15 @@ import icplt::core::\chor::\semantics::Dynamic;
 import icplt::core::\chor::\syntax::Abstract;
 import icplt::core::\data::\semantics::Dynamic;
 import icplt::core::\data::\syntax::Abstract;
-import icplt::core::\prog::\syntax::Abstract;
+import icplt::core::\appl::\syntax::Abstract;
 
 /*
  * Contexts
  */
 
-data PROG_STATE = state(set[map[PID, tuple[CHOR_STATE, CHOR_EXPRESSION]]] alts) ;
+data APPL_STATE = state(set[map[PID, tuple[CHOR_STATE, CHOR_EXPRESSION]]] alts) ;
 
-PROG_STATE toProgState(PROG_EXPRESSION e) {
+APPL_STATE toApplState(APPL_EXPRESSION e) {
     map[PID, map[DATA_VARIABLE, DATA_EXPRESSION]] phis
         = (rk: toPhi(formals, actuals) + ("self": val(rk)) | /proc(PID rk: <r, _>, actuals, _) := e, /role(r, formals, _) := e) ;
     map[PID, map[CHOR_VARIABLE, CHOR_EXPRESSION]] psis
@@ -36,7 +36,7 @@ map[DATA_VARIABLE, DATA_EXPRESSION] toPhi(list[PARAMETER] formals, list[PARAMETE
  * Normalization
  */
 
-tuple[PROG_STATE, PROG_EXPRESSION] normalize(tuple[PROG_STATE, PROG_EXPRESSION] se) {
+tuple[APPL_STATE, APPL_EXPRESSION] normalize(tuple[APPL_STATE, APPL_EXPRESSION] se) {
     return solve (se) {
         se = reduce(se);
     }
@@ -49,7 +49,7 @@ tuple[PROG_STATE, PROG_EXPRESSION] normalize(tuple[PROG_STATE, PROG_EXPRESSION] 
  * Reduction
  */
 
-tuple[PROG_STATE, PROG_EXPRESSION] reduce(<PROG_STATE s, PROG_EXPRESSION e>) {
+tuple[APPL_STATE, APPL_EXPRESSION] reduce(<APPL_STATE s, APPL_EXPRESSION e>) {
     set[map[PID, tuple[CHOR_STATE, CHOR_EXPRESSION]]] alts = {};
 
     alts += {alt + (rk: rkTarget) | alt <- s.alts, rk <- alt,

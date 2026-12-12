@@ -1,10 +1,10 @@
-module icplt::core::\prog::\semantics::JavaScript
+module icplt::core::\appl::\semantics::JavaScript
 
 import List;
 import icplt::core::\chor::\semantics::JavaScript;
-import icplt::core::\prog::\syntax::Abstract;
+import icplt::core::\appl::\syntax::Abstract;
 
-str toJavaScript(PROG_EXPRESSION e) {
+str toJavaScript(APPL_EXPRESSION e) {
     return
         "export class Library {
         '  static {

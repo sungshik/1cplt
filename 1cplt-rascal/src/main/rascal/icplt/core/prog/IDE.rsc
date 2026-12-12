@@ -1,4 +1,4 @@
-module icplt::core::\prog::IDE
+module icplt::core::\appl::IDE
 
 import IO;
 import Map;
@@ -11,12 +11,12 @@ import icplt::core::\chor::\semantics::Dynamic;
 import icplt::core::\chor::\semantics::Static;
 import icplt::core::\chor::\syntax::Abstract;
 import icplt::core::\data::\syntax::Abstract;
-import icplt::core::\prog::\semantics::Dynamic;
-import icplt::core::\prog::\semantics::JSON;
-import icplt::core::\prog::\semantics::JavaScript;
-import icplt::core::\prog::\semantics::Static;
-import icplt::core::\prog::\syntax::Abstract;
-import icplt::core::\prog::\syntax::Concrete;
+import icplt::core::\appl::\semantics::Dynamic;
+import icplt::core::\appl::\semantics::JSON;
+import icplt::core::\appl::\semantics::JavaScript;
+import icplt::core::\appl::\semantics::Static;
+import icplt::core::\appl::\syntax::Abstract;
+import icplt::core::\appl::\syntax::Concrete;
 import icplt::core::\util::ShellExec;
 import util::FileSystem;
 import util::IDEServices;
@@ -36,8 +36,8 @@ void unregister(Language lang = language()) {
 Language language() = language(
     getProjectPathConfig(|project://1cplt-rascal|, mode = interpreterExternal()),
     "1CPLT (Program Expressions)",
-    {"1cp-prog"},
-    "icplt::core::prog::IDE",
+    {"1cp-appl"},
+    "icplt::core::appl::IDE",
     "languageContributor"
 );
 
@@ -51,14 +51,14 @@ set[LanguageService] languageContributor() = {
 };
 
 Tree parsingService(str input, loc l) {
-    return parse(#start[Prog], input, l, allowRecovery = true);
+    return parse(#start[Appl], input, l, allowRecovery = true);
 }
 
-Summary analysisService(loc l, start[Prog] input) {
+Summary analysisService(loc l, start[Appl] input) {
     return analysisService(l, toAbstract(input.top.args[0]));
 }
 
-Summary analysisService(loc l, PROG_EXPRESSION e, PROG_CONTEXT c = toProgContext(e)) {
+Summary analysisService(loc l, APPL_EXPRESSION e, APPL_CONTEXT c = toApplContext(e)) {
     CHOR_CONTEXT cChor = CHOR_CONTEXT::context(c.gammas, c.deltas);
 
     Summary analysis = summary(l);
@@ -67,8 +67,8 @@ Summary analysisService(loc l, PROG_EXPRESSION e, PROG_CONTEXT c = toProgContext
     return analysis;
 }
 
-list[DocumentSymbol] documentSymbolService(start[Prog] input) {
-    PROG_EXPRESSION e = toAbstract(asProgExpression(input));
+list[DocumentSymbol] documentSymbolService(start[Appl] input) {
+    APPL_EXPRESSION e = toAbstract(asApplExpression(input));
 
     list[DocumentSymbol] symbols = [];
     for (/e1: role(r, formals, proceds) := e) {
@@ -81,19 +81,19 @@ list[DocumentSymbol] documentSymbolService(start[Prog] input) {
     return symbols;
 }
 
-lrel[loc, Command] codeLensService(start[Prog] input) {
+lrel[loc, Command] codeLensService(start[Appl] input) {
     lrel[loc, Command] lenses = [];
     lenses += [<e.src, directive("<e>", [], input, title = "Run directive")> | /e: (Directive) _ := input, "<e>" in {"#analyze", "#compile", "#execute"}];
     return lenses;
 }
 
 data Command
-    = directive(str name, list[str] args, start[Prog] input)
+    = directive(str name, list[str] args, start[Appl] input)
     ;
 
-void executionService(directive("#analyze", [], start[Prog] input)) {
-    PROG_EXPRESSION e = toAbstract(asProgExpression(input));
-    PROG_CONTEXT c = toProgContext(e);
+void executionService(directive("#analyze", [], start[Appl] input)) {
+    APPL_EXPRESSION e = toAbstract(asApplExpression(input));
+    APPL_CONTEXT c = toApplContext(e);
 
     if ([] != analyze(c, e)) {
         Content content = plainText("Run aborted. Fix static errors (type checking failures), warnings (type inference failures), and infos (uninstantiated names) first.");
@@ -101,7 +101,7 @@ void executionService(directive("#analyze", [], start[Prog] input)) {
         return;
     }
 
-    PROG_STATE s = toProgState(e);
+    APPL_STATE s = toApplState(e);
     if (state({map[PID, tuple[CHOR_STATE, CHOR_EXPRESSION]] alt}) := s) {
         alt = (rk: alt[rk] | rk <- alt);
         s = state({alt});
@@ -109,11 +109,11 @@ void executionService(directive("#analyze", [], start[Prog] input)) {
 
     int threshold = 1000;
     int n = 0;
-    tuple[PROG_STATE, PROG_EXPRESSION] initial = <s, e>;
-    tuple[PROG_STATE, PROG_EXPRESSION] final   = initial;
-    tuple[PROG_STATE, PROG_EXPRESSION] source  = <state({getOneFrom(initial<0>.alts)}), e>;
+    tuple[APPL_STATE, APPL_EXPRESSION] initial = <s, e>;
+    tuple[APPL_STATE, APPL_EXPRESSION] final   = initial;
+    tuple[APPL_STATE, APPL_EXPRESSION] source  = <state({getOneFrom(initial<0>.alts)}), e>;
     for (int i <- [1..threshold + 1]) {
-        tuple[PROG_STATE, PROG_EXPRESSION] target = reduce(source);
+        tuple[APPL_STATE, APPL_EXPRESSION] target = reduce(source);
         if (source == target || i == threshold) {
             n = i;
             final = target;
@@ -124,7 +124,7 @@ void executionService(directive("#analyze", [], start[Prog] input)) {
         }
     }
 
-    str toPlainText(<PROG_STATE s, PROG_EXPRESSION e>) {
+    str toPlainText(<APPL_STATE s, APPL_EXPRESSION e>) {
         str ret = "";
 
         if ({} := s.alts) {
@@ -166,8 +166,8 @@ void executionService(directive("#analyze", [], start[Prog] input)) {
     edit(tmp);
 }
 
-void executionService(directive("#compile", [], start[Prog] input)) {
-    PROG_EXPRESSION e = toAbstract(asProgExpression(input));
+void executionService(directive("#compile", [], start[Appl] input)) {
+    APPL_EXPRESSION e = toAbstract(asApplExpression(input));
     str name = input.src.file[..-4];
     loc directory = input.src.parent + "<name>";
 
@@ -193,7 +193,7 @@ void executionService(directive("#compile", [], start[Prog] input)) {
     generateFile(directory + "library.mjs", toJavaScript(e));
 }
 
-void executionService(directive("#execute", [], start[Prog] input)) {
+void executionService(directive("#execute", [], start[Appl] input)) {
     executionService(directive("#compile", [], input));
     str name = input.src.file[..-4];
     loc directory = input.src.parent + "<name>";
@@ -207,10 +207,10 @@ void executionService(directive("#execute", [], start[Prog] input)) {
     println("Began executing <name> (#<pid>)");
 }
 
-list[InlayHint] inlayHintService(start[Prog] input) {
+list[InlayHint] inlayHintService(start[Appl] input) {
     return inlayHintService(toAbstract(input.top.args[0]));
 }
 
-list[InlayHint] inlayHintService(PROG_EXPRESSION e) {
+list[InlayHint] inlayHintService(APPL_EXPRESSION e) {
     return [*inlayHintService(eChor, name = g.cardinality == "1" ? "<r>" : "self") | /g: role(r, _, proceds) := e, proced(_, eChor) <- proceds];
 }
