@@ -3,6 +3,9 @@ extend icplt::core::\chor::\syntax::Concrete;
 extend icplt::core::\data::\syntax::Concrete;
 extend icplt::core::\util::\syntax::Concrete;
 
+import Exception;
+import ParseTree;
+
 start syntax Prog = ProgExpression ;
 
 syntax ProgExpression
@@ -43,3 +46,11 @@ keyword ProgKeyword =
     | "role"
     | "self"
     ;
+
+ProgExpression asProgExpression(start[Prog] input) {
+    if (Tree t := input.top, ProgExpression e := t.args[0]) {
+        return e;
+    } else {
+        throw IllegalArgument();
+    }
+}

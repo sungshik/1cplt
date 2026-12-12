@@ -292,8 +292,18 @@ DATA_VARIABLE toAbstract(x: (DataVariable) _)
 
 alias DATA_VALUE = value ;
 
-DATA_VALUE toAbstract(v: (DataValue) _)
-    = toAbstract(v.args[0]) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Undefined v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Pid v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Null v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Boolean v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<Number v1>`)
+    = toAbstract(v1) ;
+DATA_VALUE toAbstract(v: (DataValue) `<String v1>`)
+    = toAbstract(v1) ;
 
 /*
  * Values: Undefined

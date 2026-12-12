@@ -68,7 +68,7 @@ Summary analysisService(loc l, PROG_EXPRESSION e, PROG_CONTEXT c = toProgContext
 }
 
 list[DocumentSymbol] documentSymbolService(start[Prog] input) {
-    PROG_EXPRESSION e = toAbstract(input.top.args[0]);
+    PROG_EXPRESSION e = toAbstract(asProgExpression(input));
 
     list[DocumentSymbol] symbols = [];
     for (/e1: glob(r, formals, proceds) := e) {
@@ -92,7 +92,7 @@ data Command
     ;
 
 void executionService(directive("#analyze", [], start[Prog] input)) {
-    PROG_EXPRESSION e = toAbstract(input.top.args[0]);
+    PROG_EXPRESSION e = toAbstract(asProgExpression(input));
     PROG_CONTEXT c = toProgContext(e);
 
     if ([] != analyze(c, e)) {
@@ -167,7 +167,7 @@ void executionService(directive("#analyze", [], start[Prog] input)) {
 }
 
 void executionService(directive("#compile", [], start[Prog] input)) {
-    PROG_EXPRESSION e = toAbstract(input.top.args[0]);
+    PROG_EXPRESSION e = toAbstract(asProgExpression(input));
     str name = input.src.file[..-4];
     loc directory = input.src.parent + "<name>";
 

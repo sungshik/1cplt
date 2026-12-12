@@ -20,10 +20,10 @@ data PROG_EXPRESSION(loc src = |unknown:///|)
     | seq(PROG_EXPRESSION e1, PROG_EXPRESSION e2)
     ;
 
-PROG_EXPRESSION toAbstract(e: (ProgExpression) `<RoleDefinition _>`)
-    = toAbstract(e.args[0]) ;
-PROG_EXPRESSION toAbstract(e: (ProgExpression) `<ProcessDefinition _>`)
-    = toAbstract(e.args[0]) ;
+PROG_EXPRESSION toAbstract(e: (ProgExpression) `<RoleDefinition e1>`)
+    = toAbstract(e1) ;
+PROG_EXPRESSION toAbstract(e: (ProgExpression) `<ProcessDefinition e1>`)
+    = toAbstract(e1) ;
 PROG_EXPRESSION toAbstract(e: (ProgExpression) `<Directive _>`)
     = empty() [src = e.src] ;
 PROG_EXPRESSION toAbstract(e: (ProgExpression) `<ProgExpression e1> <ProgExpression e2>`)
